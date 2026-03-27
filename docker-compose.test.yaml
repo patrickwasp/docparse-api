@@ -1,0 +1,18 @@
+services:
+  docparse-api:
+    build:
+      context: .
+      dockerfile: ./docker/docparse-api.dockerfile
+    image: docparse-api:1.0
+
+  docparse-api-test:
+    build:
+      context: .
+      dockerfile: ./docker/docparse-api.test.dockerfile
+    image: docparse-api-test:1.0
+    environment:
+      - BASE_URL=http://docparse-api:8000
+      - EXAMPLES_DIR=/srv/docparse/docs/examples
+    depends_on:
+      docparse-api:
+        condition: service_healthy

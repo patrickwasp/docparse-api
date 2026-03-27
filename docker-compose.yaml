@@ -1,0 +1,11 @@
+services:
+  docparse-api:
+    container_name: docparse-api
+    hostname: docparse-api
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./docker/docparse-api.dockerfile
+    image: docparse-api:1.0
+    ports:
+      - 8013:8000
