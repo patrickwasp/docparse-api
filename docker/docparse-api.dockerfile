@@ -1,12 +1,12 @@
-FROM jbarlow83/ocrmypdf:v17.3.0
+FROM jbarlow83/ocrmypdf:v17.4.1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     poppler-utils \
     tesseract-ocr-all \
     libreoffice \
     curl \
-    && curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
-    && apt-get install -y nodejs \
+    nodejs \
+    npm \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy pinned npm manifest and lock file, then install with npm ci for
